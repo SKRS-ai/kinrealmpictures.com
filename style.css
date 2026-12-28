@@ -517,3 +517,86 @@ img.cast-seal-hero { width: clamp(108px, 17vh, 158px); height: auto; right: 18px
 .offer-submit{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:12px 30px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
 .offer-submit:hover{background:rgba(212,175,55,.12)}
 .offer-note{color:var(--text-secondary);font-size:.85rem;line-height:1.6;margin:14px 0 0}
+
+/* ============================================================
+   SHOW BUSINESS PRESENTATION ELEVATION (Dec 27, 2026 — Neo directive)
+   Presentation layer only: studio one-sheet framing, premiere
+   billing ornaments, cinematic title treatment. No content,
+   layout structure, seals, notes, forms, or prices are touched.
+   Selectors are specificity-weighted to sit above the per-page
+   inline <style> blocks on the legacy chapter/archive pages.
+   ============================================================ */
+
+/* --- Premiere scrollbar: gold on black, site-wide --- */
+html { scrollbar-color: rgba(212,175,55,0.55) #070707; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #070707; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #8a6d1f, rgba(212,175,55,0.55)); border: 2px solid #070707; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* --- Home hero: "presents" billing lines + title glow --- */
+.hero-presents { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.hero-presents::before, .hero-presents::after { content: ""; height: 1px; width: min(72px, 14vw); }
+.hero-presents::before { background: linear-gradient(90deg, transparent, var(--accent-dim)); }
+.hero-presents::after { background: linear-gradient(90deg, var(--accent-dim), transparent); }
+.hero-cover .main-title { filter: drop-shadow(0 10px 30px rgba(212,175,55,0.22)); }
+
+/* --- Section kickers: flanking gold rules (centered heads only) --- */
+.section-head .section-kicker, .producer-band .section-kicker { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.section-head .section-kicker::before, .producer-band .section-kicker::before,
+.section-head .section-kicker::after, .producer-band .section-kicker::after { content: ""; height: 1px; width: min(54px, 10vw); }
+.section-head .section-kicker::before, .producer-band .section-kicker::before { background: linear-gradient(90deg, transparent, var(--accent-dim)); }
+.section-head .section-kicker::after, .producer-band .section-kicker::after { background: linear-gradient(90deg, var(--accent-dim), transparent); }
+
+/* --- One-sheet keyline frames on poster / scene / key art --- */
+.marquee-poster::before { content: ""; position: absolute; inset: 7px; z-index: 2; pointer-events: none; border: 1px solid rgba(212,175,55,0.28); }
+.marquee-body { border-top: 1px solid rgba(212,175,55,0.22); }
+.marquee-card:hover .marquee-poster img { filter: brightness(1.07) saturate(1.05); }
+.cast-seal-wrap::before { content: ""; position: absolute; inset: 7px; z-index: 2; pointer-events: none; border: 1px solid rgba(212,175,55,0.22); }
+.archive-card > a::before { content: ""; position: absolute; inset: 7px; z-index: 2; pointer-events: none; border: 1px solid rgba(212,175,55,0.25); }
+
+/* --- Chapter & archive hero titles: premiere gradient billing --- */
+.chapter-hero .hero-inner h1, .chapter-hero .chapter-hero-text h1, section.archive-hero h1 {
+    background: linear-gradient(180deg, #fff8e1 0%, #f5f5f5 45%, var(--accent) 118%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 26px rgba(0,0,0,0.65));
+}
+
+/* --- Hero kickers / chapter numbers: flanking billing rules --- */
+.chapter-hero .kicker::before, .chapter-hero-text .chapter-no::before, .archive-hero .kicker::before,
+.chapter-hero .kicker::after, .chapter-hero-text .chapter-no::after, .archive-hero .kicker::after {
+    content: ""; display: inline-block; vertical-align: middle; width: min(42px, 9vw); height: 1px;
+}
+.chapter-hero .kicker::before, .chapter-hero-text .chapter-no::before, .archive-hero .kicker::before { background: linear-gradient(90deg, transparent, var(--accent)); margin-right: 14px; }
+.chapter-hero .kicker::after, .chapter-hero-text .chapter-no::after, .archive-hero .kicker::after { background: linear-gradient(90deg, var(--accent), transparent); margin-left: 14px; }
+
+/* --- Logline divider: the billing-block rule under the hero logline --- */
+.chapter-hero .hero-inner .logline::after, .chapter-hero .chapter-hero-text .logline::after {
+    content: ""; display: block; width: 84px; height: 2px; margin: 22px auto 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* --- Status badges: a touch of marquee glow --- */
+.chapter-hero .status-label, .archive-hero .status-label { box-shadow: 0 0 16px rgba(212,175,55,0.18); }
+
+/* --- Legacy-page section headings: gold-rule ornament --- */
+.treatment h2::after, .storybook h2::after, .producers-note h2::after,
+.video-slot-section h2::after, .video-treatment h2::after {
+    content: ""; display: block; width: 64px; height: 2px; margin: 12px auto 0;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* --- Scene cards: gold top line (one-sheet matting) --- */
+.storybook .scene-card, .storybook-gallery .scene-card { border-top: 2px solid var(--gold-border); }
+
+/* --- Rights Package: marquee double frame --- */
+.package-box { outline: 1px solid rgba(212,175,55,0.30); outline-offset: 6px; box-shadow: 0 18px 44px rgba(0,0,0,0.5); }
+
+/* --- Archive index cards: gold top line + lit card-link --- */
+.archive-grid .archive-card { border-top: 2px solid var(--gold-border); }
+.archive-card a.card-link { transition: all 0.25s ease; }
+.archive-card a.card-link:hover { background: var(--accent); color: #000; box-shadow: 0 0 18px rgba(212,175,55,0.35); }
+
+/* --- Prev / Next chapter links: lit on hover --- */
+.prev-next a { transition: color 0.25s ease, text-shadow 0.25s ease; }
+.prev-next a:hover { color: var(--accent-bright); text-shadow: 0 0 14px rgba(212,175,55,0.45); }
