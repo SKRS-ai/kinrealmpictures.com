@@ -493,3 +493,10 @@ img.cast-seal-hero { width: clamp(108px, 17vh, 158px); height: auto; right: 18px
 .archive-card img.cast-seal { width: 16%; height: auto; aspect-ratio: auto; object-fit: contain; border: 0; }
 .chapter-hero > img.cast-seal { inset: auto; top: auto; left: auto; right: 18px; bottom: 18px;
   width: clamp(108px, 17vh, 158px); height: auto; object-fit: contain; }
+
+/* ============================================================
+   Cast AI Stars — cross-promotion note (Ledger of Visions title pages)
+   ============================================================ */
+.cast-note{max-width:820px;margin:0 auto;padding:4px 20px 36px;text-align:center}
+.cast-note p{border:1px solid var(--accent-dim);background:rgba(212,175,55,.05);padding:18px 26px;margin:0;font-family:'Courier Prime',Courier,monospace;color:var(--text-primary);line-height:1.7;font-size:.95rem}
+.cast-note a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-dim)}
