@@ -474,3 +474,22 @@ body.cover-page { padding-top: 0; }
 .rights-card p{color:var(--text-secondary);line-height:1.65;font-size:.92rem}
 .account-wrap{max-width:640px;margin:0 auto;padding:0 20px 40px}
 .account-note{border:1px solid rgba(212,175,55,.5);background:rgba(212,175,55,.05);padding:16px 20px;line-height:1.65;color:var(--text-secondary);margin-bottom:24px}
+
+/* ============================================================
+   Cast AI Stars — Seal of Approval overlay (Ledger of Visions)
+   Non-destructive DOM overlay: original artwork files untouched.
+   ============================================================ */
+.cast-seal-wrap { position: relative; display: block; line-height: 0; }
+img.cast-seal { position: absolute; right: 4%; bottom: 3%; z-index: 3; pointer-events: none;
+  border: 0; padding: 0; margin: 0; background: none; box-shadow: none;
+  filter: drop-shadow(0 4px 14px rgba(0,0,0,.55)); }
+img.cast-seal-cover { width: 20%; height: auto; }
+img.cast-seal-scene { width: 20%; height: auto; }
+img.cast-seal-card { width: 16%; height: auto; }
+img.cast-seal-hero { width: clamp(108px, 17vh, 158px); height: auto; right: 18px; bottom: 18px; }
+.scene-card img.cast-seal, .storybook img.cast-seal, .key-art img.cast-seal { width: 20%; height: auto; border: 0; }
+.marquee-poster img.cast-seal { width: 16%; height: auto; object-fit: contain; }
+.archive-card > a { position: relative; display: block; }
+.archive-card img.cast-seal { width: 16%; height: auto; aspect-ratio: auto; object-fit: contain; border: 0; }
+.chapter-hero > img.cast-seal { inset: auto; top: auto; left: auto; right: 18px; bottom: 18px;
+  width: clamp(108px, 17vh, 158px); height: auto; object-fit: contain; }
