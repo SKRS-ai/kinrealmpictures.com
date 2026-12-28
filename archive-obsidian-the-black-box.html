@@ -32,6 +32,10 @@
 .video-slot .slot-label{color:#d4af37;letter-spacing:3px;text-transform:uppercase;font-size:.7rem;margin-bottom:12px}
 .video-slot p{font-family:'Courier Prime',Courier,monospace;color:#a0a0a0;line-height:1.7;margin-bottom:14px}
 .video-slot .channel-link{color:#d4af37;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:1px solid #d4af37;padding:10px 22px;display:inline-block;margin-top:6px;font-size:.75rem}
+.video-frame{position:relative;padding-top:56.25%;border:1px solid #d4af37;box-shadow:0 20px 50px rgba(0,0,0,.8);background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-note{font-family:'Courier Prime',Courier,monospace;color:#a0a0a0;text-align:center;margin-top:14px;line-height:1.6;font-size:.9rem}
+.video-note a{color:#d4af37;text-decoration:none;letter-spacing:1px;text-transform:uppercase;font-size:.75rem}
 .prev-next{display:flex;justify-content:space-between;gap:16px;max-width:900px;margin:40px auto 0;padding:24px 5%;border-top:1px solid rgba(255,255,255,.1)}
 .prev-next a{color:#d4af37;text-decoration:none;letter-spacing:1px;text-transform:uppercase;font-size:.75rem}
 .prev-next .spacer{flex:1}
@@ -90,12 +94,10 @@
 
   <section class="video-slot-section">
     <h2>Official Video Treatment</h2>
-    <!-- VIDEO EMBED SLOT: when the individual watch URL for the Obsidian video treatment is verified, place the lazy-loaded YouTube embed here. Do NOT guess a video ID. -->
-    <div class="video-slot">
-      <p class="slot-label">Official Video Treatment</p>
-      <p>OBSIDIAN: THE BLACK BOX | Official Movie Treatment &amp; Story Reveal (11:39) plays on the Solomon Kin Records Media Group channel.</p>
-      <a class="channel-link" href="https://www.youtube.com/@SolomonKinRecordsMediaGroup" target="_blank" rel="noopener">Watch on the Channel →</a>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/mJuKcGRCclQ" title="OBSIDIAN: THE BLACK BOX | Official Movie Treatment &amp; Story Reveal" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
+    <p class="video-note">OBSIDIAN: THE BLACK BOX | Official Movie Treatment &amp; Story Reveal — 11:39 · Solomon Kin Records Media Group<br><a href="https://www.youtube.com/watch?v=mJuKcGRCclQ" target="_blank" rel="noopener">Watch on YouTube →</a></p>
   </section>
 
     <section class="audio-presentation">
