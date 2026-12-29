@@ -282,21 +282,30 @@
 </header>
 
 <main>
-    <!-- ============ HERO ============ -->
-    <section class="hero-cover">
-        <div class="hero-inner">
-            <img src="assets/kinrealm-logo.svg" alt="KinRealm Pictures — The Ledger of Visions" class="hero-logo" loading="lazy">
+    <!-- ============ HERO VIDEO BAND ============ -->
+    <section class="hero-band" aria-label="KinRealm Pictures — The Ledger of Visions">
+        <video class="hero-band-video" autoplay muted loop playsinline preload="auto" poster="videos/kinrealm-hero-poster.jpg">
+            <source src="videos/kinrealm-hero-montage.mp4" type="video/mp4">
+        </video>
+        <button class="hero-unmute" id="heroUnmute" type="button" aria-pressed="false">Unmute</button>
+        <div class="hero-inner hero-band-inner">
+            <img src="assets/kinrealm-logo.svg" alt="KinRealm Pictures — The Ledger of Visions" class="hero-logo">
             <p class="hero-presents">Solomon Kin Records, LLC Media Group presents</p>
             <h1 class="main-title">The Ledger of Visions</h1>
             <p class="hero-tagline">&ldquo;Every vision you see here is a seed for something bigger.&rdquo;</p>
             <p class="hero-sub">KinRealm Pictures &middot; Movie Treatments Archive &middot; Vol. 1 &middot; Est. 2026</p>
-            <div class="hero-actions">
-                <a href="#slate" class="enter-btn">Open the Slate</a>
-                <a href="producers.html" class="btn-ghost">For Producers</a>
-            </div>
-            <p class="hero-scroll">Twenty Treatments &middot; One Ledger &middot; Scroll</p>
         </div>
     </section>
+    <div class="hero-under">
+        <div class="hero-actions">
+            <a href="#slate" class="enter-btn">Open the Slate</a>
+            <a href="producers.html" class="btn-ghost">For Producers</a>
+        </div>
+        <p class="hero-scroll">Twenty Treatments &middot; One Ledger &middot; Scroll</p>
+    </div>
+    <script>
+    (function(){var v=document.querySelector('.hero-band-video'),b=document.getElementById('heroUnmute');if(!v)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}if(!b)return;b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.volume=0.9;var p=v.play();if(p&&p.catch)p.catch(function(){});}b.textContent=v.muted?'Unmute':'Mute';b.setAttribute('aria-pressed',String(!v.muted));});})();
+    </script>
 
     <!-- ============ THE SLATE ============ -->
     <section class="section" id="slate">
