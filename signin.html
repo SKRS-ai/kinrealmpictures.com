@@ -160,8 +160,14 @@ h2.section-title{color:var(--gold);letter-spacing:3px;text-transform:uppercase;f
   </section>
 
   <div class="account-wrap">
-    <div class="account-note"><strong style="color:var(--accent)">Sign-in opens with the platform launch.</strong> Buyer accounts activate when the KinRealm platform goes live; until then there is no password to enter and nothing to unlock — the full slate is already open to read.</div>
-    <p style="line-height:1.75">Reviewing the slate for acquisition? <a href="register.html" style="color:var(--accent)">Register as a buyer</a> so the desk has your profile when accounts activate, or take a specific title to the <a href="producers.html" style="color:var(--accent)">Producers' Room</a> today.</p>
+    <div class="account-note"><strong style="color:var(--accent)">Sign in to your buyer account.</strong> Use the email and password from your KinRealm registration. If you have not confirmed your email yet, open the confirmation email we sent and click its link first — the full slate is open to read either way.</div>
+    <form class="producer-form" id="buyer-signin-form">
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+      <button type="submit" class="enter-btn">Sign In</button>
+    </form>
+    <p id="signin-status" style="color:var(--text-secondary);margin-top:18px" role="status"></p>
+    <p style="line-height:1.75">Reviewing the slate for acquisition? <a href="register.html" style="color:var(--accent)">Register as a buyer</a> so the desk has your profile, or take a specific title to the <a href="producers.html" style="color:var(--accent)">Producers' Room</a> today.</p>
   </div>
 </main>
 <footer class="site-footer">
@@ -170,6 +176,32 @@ h2.section-title{color:var(--gold);letter-spacing:3px;text-transform:uppercase;f
 <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kinrealm-config.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('buyer-signin-form');
+  var status = document.getElementById('signin-status');
+  if (!form || !window.KINREALM_CONFIG || !window.supabase) return;
+  var client = window.supabase.createClient(window.KINREALM_CONFIG.SUPABASE_URL, window.KINREALM_CONFIG.SUPABASE_ANON_KEY);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fd = new FormData(form);
+    status.textContent = 'Signing in\u2026';
+    client.auth.signInWithPassword({
+      email: fd.get('email'),
+      password: fd.get('password')
+    }).then(function (res) {
+      if (res.error) {
+        status.textContent = 'Sign-in could not be completed: ' + res.error.message;
+        return;
+      }
+      status.textContent = 'Signed in \u2014 welcome back. Taking you to the Producers\u2019 Room\u2026';
+      window.location.href = 'producers.html';
+    });
+  });
+})();
+</script>
 <script>
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.site-nav');

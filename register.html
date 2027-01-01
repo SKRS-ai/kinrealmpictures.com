@@ -160,13 +160,13 @@ h2.section-title{color:var(--gold);letter-spacing:3px;text-transform:uppercase;f
   </section>
 
   <div class="account-wrap">
-    <div class="account-note"><strong style="color:var(--accent)">Accounts activate with the platform launch.</strong> Registering today records your buyer profile with the studio desk — you will be first through the door when sign-in and direct acquisition checkout open. Nothing about this registration is a payment, and no payment can be completed today.</div>
+    <div class="account-note"><strong style="color:var(--accent)">Registration is live.</strong> Registering creates your buyer account with the studio desk — confirm your email address from the confirmation email we send you, then sign in. Nothing about this registration is a payment, and no payment can be completed today.</div>
     <p style="line-height:1.75">The Register is the industry door to the Ledger: producers, studio executives, directors, and representatives searching for treatments to acquire. Registered buyers get the full slate in the open — complete treatments, storybooks, and rights packages — and a direct line to the desk when a title moves.</p>
-    <form class="producer-form" action="https://formsubmit.co/infobus@solomonkinllc.com" method="POST">
-      <input type="hidden" name="_subject" value="KinRealm Pictures — Buyer Registration">
+    <form class="producer-form" id="buyer-register-form">
       <label>Full Name<input type="text" name="name" required></label>
       <label>Company / Studio<input type="text" name="company"></label>
       <label>Email<input type="email" name="email" required></label>
+      <label>Create a Password<input type="password" name="password" required autocomplete="new-password"></label>
       <label>Role
         <select name="role">
           <option>Producer</option><option>Studio Executive</option><option>Director</option>
@@ -176,7 +176,8 @@ h2.section-title{color:var(--gold);letter-spacing:3px;text-transform:uppercase;f
       <label>Titles of Interest<textarea name="message" rows="4" placeholder="Which titles in the Ledger are you reviewing?"></textarea></label>
       <button type="submit" class="enter-btn">Register with the Desk</button>
     </form>
-    <p style="color:var(--text-secondary);margin-top:18px">Already registered? <a href="signin.html" style="color:var(--accent)">Sign in</a> — opens at the platform launch.</p>
+    <p id="register-status" style="color:var(--text-secondary);margin-top:18px" role="status"></p>
+    <p style="color:var(--text-secondary);margin-top:18px">Already registered? <a href="signin.html" style="color:var(--accent)">Sign in</a>.</p>
   </div>
 </main>
 <footer class="site-footer">
@@ -185,6 +186,43 @@ h2.section-title{color:var(--gold);letter-spacing:3px;text-transform:uppercase;f
 <p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kinrealm-config.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('buyer-register-form');
+  var status = document.getElementById('register-status');
+  if (!form || !window.KINREALM_CONFIG || !window.supabase) return;
+  var client = window.supabase.createClient(window.KINREALM_CONFIG.SUPABASE_URL, window.KINREALM_CONFIG.SUPABASE_ANON_KEY);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fd = new FormData(form);
+    status.textContent = 'Registering\u2026';
+    client.auth.signUp({
+      email: fd.get('email'),
+      password: fd.get('password'),
+      options: {
+        data: {
+          display_name: fd.get('name'),
+          company: fd.get('company') || '',
+          role: fd.get('role') || '',
+          titles_of_interest: fd.get('message') || '',
+          app_domain: window.KINREALM_CONFIG.APP_DOMAIN,
+          account_kind: 'buyer'
+        },
+        emailRedirectTo: 'https://kinrealmpictures.com/email-confirmed.html'
+      }
+    }).then(function (res) {
+      if (res.error) {
+        status.textContent = 'Registration could not be completed: ' + res.error.message;
+        return;
+      }
+      form.reset();
+      status.textContent = 'Registration received \u2014 a confirmation email is on its way to your address. Open it and click the confirmation link to activate your buyer account, then sign in.';
+    });
+  });
+})();
+</script>
 <script>
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.site-nav');
