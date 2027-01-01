@@ -504,6 +504,20 @@ img.cast-seal-hero { width: clamp(108px, 17vh, 158px); height: auto; right: 18px
 .cast-note a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-dim)}
 
 /* ============================================================
+   Cast section (Ledger of Visions title pages — star credits:
+   the star is the Cast AI Stars profile; the role is the credit)
+   ============================================================ */
+.cast-section{max-width:860px;margin:0 auto;padding:34px 24px 10px;text-align:center}
+.cast-section .section-title{text-align:center}
+.cast-list{border:1px solid var(--accent-dim);background:rgba(212,175,55,.05);padding:26px 30px}
+.cast-entry{font-family:var(--font-script);font-size:1.2rem;color:var(--text-primary);margin:0 0 12px;line-height:1.6}
+.cast-entry strong{color:var(--accent-bright);font-weight:700}
+.cast-entry a{color:var(--accent-bright);text-decoration:none;border-bottom:1px solid var(--accent-dim)}
+.cast-entry .cast-as{color:var(--text-secondary);letter-spacing:2px;text-transform:uppercase;font-size:.78rem}
+.cast-blurb{font-family:'Courier Prime',Courier,monospace;color:var(--text-secondary);line-height:1.7;font-size:.92rem;margin:0}
+.cast-blurb a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-dim)}
+
+/* ============================================================
    AI-IPVB authorship block + Asking / offer form
    (Ledger of Visions title pages — Neo directive Dec 27, 2026)
    ============================================================ */
