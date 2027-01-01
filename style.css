@@ -696,3 +696,13 @@ html { scrollbar-color: rgba(212,175,55,0.55) #070707; }
     .hero-band .hero-logo { width: min(300px, 74vw); margin-bottom: 18px; }
     .hero-unmute { top: 12px; padding: 7px 22px; font-size: 0.8rem; }
 }
+
+/* AI Premieres cross-link card (Jan 1, 2027 real-traffic pass) */
+.ap-watch{max-width:860px;margin:26px auto 0;padding:0 5%}
+.ap-watch-link{display:flex;align-items:center;gap:16px;border:1px solid rgba(224,16,48,.55);background:rgba(10,10,10,.72);padding:14px 20px;text-decoration:none;transition:border-color .2s ease,background .2s ease}
+.ap-watch-link:hover{border-color:#e01030;background:rgba(122,12,30,.25)}
+.ap-watch-mark{width:44px;height:44px;flex:0 0 auto;border-radius:9px}
+.ap-watch-copy{display:flex;flex-direction:column;gap:3px;text-align:left}
+.ap-watch-copy strong{color:#f5f5f5;letter-spacing:2px;text-transform:uppercase;font-size:.85rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+.ap-watch-copy small{color:#bdbdbd;font-size:.78rem;line-height:1.5}
+@media (max-width:640px){.ap-watch-link{padding:12px 14px}.ap-watch-copy strong{font-size:.78rem}}
