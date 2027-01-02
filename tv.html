@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINREALM TV — LIVE THEATER | KinRealm Pictures</title>
+    <meta name="description" content="KinRealm TV — the KinRealm Pictures station. The Ledger of Visions playing in constant rotation: teasers and shorts now, features as they are produced, with station breaks from across the Solomon Kin network.">
+    <meta property="og:title" content="KINREALM TV — LIVE THEATER | KinRealm Pictures">
+    <meta property="og:description" content="The Ledger of Visions, playing in constant rotation — the KinRealm Pictures station.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kinrealmpictures.com/tv.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+    <style>
+      .tv-wrap{max-width:1180px;margin:0 auto;padding:34px 16px 10px}
+      .tv-head{text-align:center;margin-bottom:22px}
+      .tv-kicker{font-family:var(--font-script);letter-spacing:.34em;text-transform:uppercase;color:var(--accent);font-size:12px;margin:0 0 10px}
+      .tv-title{font-size:clamp(34px,6vw,58px);margin:0;letter-spacing:.04em}
+      .tv-title em{color:var(--accent);font-style:normal}
+      .tv-live{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-family:var(--font-script);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-secondary)}
+      .tv-live .dot{width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 10px #e5484d;animation:tvpulse 1.6s infinite}
+      @keyframes tvpulse{0%,100%{opacity:1}50%{opacity:.35}}
+      .tv-sub{color:var(--text-secondary);max-width:72ch;margin:14px auto 0;line-height:1.65}
+      .tv-stage{position:relative;background:#000;border:1px solid var(--gold-border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-deep)}
+      .tv-stage video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+      .tv-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(5,5,5,.55),rgba(5,5,5,.92));text-align:center;padding:20px;z-index:5}
+      .tv-start h2{margin:0;font-size:clamp(22px,4vw,34px);letter-spacing:.05em}
+      .tv-start p{margin:0;color:var(--text-secondary);max-width:52ch;line-height:1.6}
+      .tv-start button{font-family:var(--font-script);font-size:16px;letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:#000;border:0;border-radius:8px;padding:14px 30px;cursor:pointer;font-weight:700}
+      .tv-start button:hover{background:var(--accent-bright)}
+      .tv-promo{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at center,#141414,#050505 75%);text-align:center;padding:24px;z-index:4}
+      .tv-promo.on{display:flex}
+      .tv-promo img{max-height:74px;max-width:min(320px,70vw);object-fit:contain}
+      .tv-promo .pk{font-family:var(--font-script);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent)}
+      .tv-promo h3{margin:0;font-size:clamp(21px,3.6vw,32px);max-width:26ch;line-height:1.25}
+      .tv-promo p{margin:0;color:var(--text-secondary);max-width:56ch;line-height:1.6}
+      .tv-promo a{display:inline-block;margin-top:6px;font-family:var(--font-script);letter-spacing:.12em;text-transform:uppercase;font-size:13.5px;color:#000;background:var(--accent);padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:700}
+      .tv-promo a:hover{background:var(--accent-bright)}
+      .tv-promo .pcount{position:absolute;top:14px;right:18px;font-family:var(--font-script);color:var(--text-secondary);font-size:12.5px;letter-spacing:.14em}
+      .tv-promo .pskip{position:absolute;bottom:16px;right:18px;background:none;border:1px solid var(--border-color);color:var(--text-secondary);font-family:var(--font-script);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:6px;cursor:pointer}
+      .tv-promo .pskip:hover{color:var(--text-primary);border-color:var(--accent-dim)}
+      .tv-now{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;justify-content:space-between;background:var(--panel);border:1px solid var(--border-color);border-top:0;border-radius:0 0 14px 14px;padding:16px 20px;margin-top:-14px;padding-top:28px}
+      .tv-now .np-label{font-family:var(--font-script);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:5px}
+      .tv-now .np-title{font-size:19px;font-weight:700}
+      .tv-now .np-kind{color:var(--text-secondary);font-size:13.5px}
+      .tv-now .np-clock{font-family:var(--font-script);color:var(--text-secondary);font-size:14px;white-space:nowrap}
+      .tv-now .np-next{text-align:right}
+      .tv-guide{margin:38px 0 8px}
+      .tv-guide h2{font-size:24px;letter-spacing:.06em;margin:0 0 6px}
+      .tv-guide .g-sub{color:var(--text-secondary);margin:0 0 18px;line-height:1.6}
+      .tv-rows{display:flex;flex-direction:column;gap:10px}
+      .tv-row{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--border-color);border-radius:12px;padding:12px 16px;text-align:left;width:100%;color:var(--text-primary);cursor:pointer;font:inherit}
+      .tv-row:hover{border-color:var(--accent-dim)}
+      .tv-row.now{border-color:var(--accent);background:rgba(212,175,55,.07)}
+      .tv-row img{width:104px;height:60px;object-fit:cover;border-radius:7px;background:#000;flex:none}
+      .tv-row .r-main{flex:1;min-width:0}
+      .tv-row .r-title{font-weight:700;font-size:16px;display:block}
+      .tv-row .r-kind{color:var(--accent);font-family:var(--font-script);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin:3px 0}
+      .tv-row .r-blurb{color:var(--text-secondary);font-size:13.5px;line-height:1.5;display:block}
+      .tv-row .r-dur{font-family:var(--font-script);color:var(--text-secondary);white-space:nowrap}
+      .tv-row .r-tag{font-family:var(--font-script);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--accent-dim);color:var(--accent);border-radius:20px;padding:4px 10px;white-space:nowrap}
+      .tv-row.soon{cursor:default;opacity:.82}
+      .tv-foot-note{color:var(--text-secondary);font-size:13.5px;line-height:1.65;max-width:80ch;margin:22px 0 6px}
+      @media (max-width:640px){.tv-row img{width:76px;height:46px}.tv-row .r-blurb{display:none}.tv-now .np-next{text-align:left}}
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="assets/kinrealm-logo.svg" alt="KinRealm Pictures" class="brand-mark"><span class="brand-name">KINREALM <em>PICTURES</em></span></a>
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <div class="nav-drop">
+      <button class="nav-drop-btn" aria-haspopup="true">The Slate ▾</button>
+      <div class="nav-drop-panel">
+        <a href="01-deadhead.html">01 · Deadhead</a>
+        <a href="10-global-citizen-joe.html">10 · Global Citizen Joe</a>
+        <a href="03-the-lost-american.html">03 · O Americano Perdido</a>
+        <a href="04-masthead-off-the-record.html">04 · Masthead Off the Record</a>
+        <a href="05-ghosts-in-the-console.html">05 · The Ghosts in the Console</a>
+        <a href="06-the-gorgon-protocol.html">06 · The Gorgon Protocol</a>
+        <a href="07-flag.html">07 · Flag</a>
+        <a href="08-sovereign-mind.html">08 · Sovereign Mind</a>
+        <a href="09-architecture-of-failure.html">09 · The Architecture of Failure</a>
+        <a href="02-the-excellence-tax.html">02 · The Excellence Tax</a>
+        <a href="11-the-silent-echo.html">11 · The Silent Echo</a>
+        <a href="12-god-is-an-idiot.html">12 · God Is an Idiot</a>
+        <a href="13-the-purchase-pilot.html">13 · The Purchase Pilot</a>
+        <a href="14-tier-alpha.html">14 · Tier Alpha</a>
+        <a href="15-the-brown-hammer-com.html">15 · The Brown Hammer Company</a>
+        <a href="16-lethal-ledger.html">16 · Lethal Ledger: The Fission of Vision</a>
+        <a href="17-hell-for-leather.html">17 · Hell for Leather</a>
+        <a href="18-clown-a1.html">18 · Clown</a>
+        <a href="19-mothers-mercy.html">19 · Mother's Mercy</a>
+        <a href="20-killer-joe.html">20 · Killer Joe</a>
+      </div>
+    </div>
+    <a href="archive.html">The Archive</a>
+    <a href="series.html">Animated Series</a>
+    <a href="tv.html" aria-current="page">KinRealm TV</a>
+    <a href="producers.html">For Producers</a>
+    <a href="rights.html">Rights &amp; Licensing</a>
+    <a href="register.html">Register</a>
+    <a href="about.html">About</a>
+    <a href="index.html#about">The Ledger</a>
+  </nav>
+</header>
+
+<main>
+  <div class="tv-wrap">
+    <div class="tv-head">
+      <p class="tv-kicker">KinRealm Pictures Presents</p>
+      <h1 class="tv-title">KINREALM <em>TV</em></h1>
+      <div><span class="tv-live"><span class="dot"></span> On Air — Live Theater</span></div>
+      <p class="tv-sub" id="tvStationLine">The Ledger of Visions, playing in constant rotation.</p>
+    </div>
+
+    <div class="tv-stage" id="tvStage">
+      <video id="tvVideo" controls playsinline preload="auto"></video>
+      <div class="tv-promo" id="tvPromo" aria-live="polite">
+        <span class="pcount" id="tvPromoCount"></span>
+        <img id="tvPromoMark" alt="">
+        <span class="pk" id="tvPromoKicker">Station Break</span>
+        <h3 id="tvPromoHeadline"></h3>
+        <p id="tvPromoLine"></p>
+        <a id="tvPromoCta" href="#" target="_blank" rel="noopener"></a>
+        <button class="pskip" id="tvPromoSkip" type="button">Skip ▸</button>
+      </div>
+      <div class="tv-start" id="tvStart">
+        <h2>The station is on the air.</h2>
+        <p>One press starts the program — the full rotation, with sound, exactly as it runs all day. It never ends; when the last title closes, the first one opens again.</p>
+        <button id="tvStartBtn" type="button">▶ Start the Station</button>
+      </div>
+    </div>
+
+    <div class="tv-now">
+      <div>
+        <span class="np-label">Now Playing</span>
+        <span class="np-title" id="npTitle">—</span><br>
+        <span class="np-kind" id="npKind"></span>
+      </div>
+      <div class="np-clock" id="npClock"></div>
+      <div class="np-next">
+        <span class="np-label">Up Next</span>
+        <span class="np-title" id="nxTitle" style="font-size:16px">—</span><br>
+        <span class="np-kind" id="nxKind"></span>
+      </div>
+    </div>
+
+    <section class="tv-guide" aria-label="Program guide">
+      <h2>PROGRAM GUIDE</h2>
+      <p class="g-sub">The running order, on loop. Select any title to jump the station straight to it. Total program: <strong id="tvTotal">—</strong> of pictures, plus station breaks — and it grows with every title we release.</p>
+      <div class="tv-rows" id="tvRows"></div>
+      <p class="tv-foot-note">KinRealm TV is the network's own station: every released KinRealm picture screens here first, in rotation, alongside the Cast AI Stars segments and station breaks from across the Solomon Kin network. Features join the running order at full length the day they are delivered.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+    <img src="assets/kinrealm-emblem.svg" alt="KinRealm Pictures emblem" class="footer-mark" loading="lazy">
+    <p class="footer-brand">KINREALM <em>PICTURES</em></p>
+    <p class="footer-tag">THE LEDGER OF VISIONS &middot; A SOLOMON KIN RECORDS, LLC MEDIA GROUP STUDIO</p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#slate">The Slate</a>
+        <a href="archive.html">The Archive</a>
+        <a href="tv.html">KinRealm TV</a>
+        <a href="producers.html">For Producers</a>
+    <a href="rights.html">Rights &amp; Licensing</a>
+    <a href="register.html">Register</a>
+        <a href="about.html">About</a>
+        <a href="index.html#about">The Ledger</a>
+    </nav>
+    <p class="copyright">&copy; 2026 NEHEMIAH MMM BROWN INC. | PHILADELPHIA MEDIA GROUP</p>
+<p>Character verification &amp; certification by <a href="https://castaistars.com">Cast AI Stars</a></p>
+<p>Part of the Solomon Kin network: <a href="https://www.solomonkinllc.com">solomonkinllc.com</a></p>
+</footer>
+
+<script>
+    (function () {
+        var toggle = document.querySelector('.nav-toggle');
+        var nav = document.querySelector('.site-nav');
+        if (toggle && nav) {
+            toggle.addEventListener('click', function () {
+                var open = nav.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        }
+        var dropBtn = document.querySelector('.nav-drop-btn');
+        var drop = document.querySelector('.nav-drop');
+        if (dropBtn && drop) {
+            dropBtn.addEventListener('click', function (e) {
+                if (window.matchMedia('(max-width: 860px)').matches) {
+                    e.preventDefault();
+                    drop.classList.toggle('open');
+                }
+            });
+        }
+    })();
+</script>
+
+<script src="station-playlist.js"></script>
+<script>
+(function () {
+  var S = window.STATION;
+  if (!S) return;
+  var video = document.getElementById('tvVideo');
+  var startOverlay = document.getElementById('tvStart');
+  var promoEl = document.getElementById('tvPromo');
+  var programs = S.playlist.filter(function (e) { return e.type === 'program' && e.src; });
+  var idx = 0, promoIdx = 0, promoTimer = null, started = false;
+
+  document.getElementById('tvStationLine').textContent = S.stationLine;
+
+  function parseDur(d) { var p = (d || '0:00').split(':'); return p.length === 2 ? (+p[0]) * 60 + (+p[1]) : 0; }
+  var total = programs.reduce(function (a, e) { return a + parseDur(e.dur); }, 0);
+  var tm = Math.floor(total / 60), ts = total % 60;
+  document.getElementById('tvTotal').textContent = tm + ' min ' + (ts ? ts + ' sec' : '');
+
+  /* ---- Program guide ---- */
+  var rowsEl = document.getElementById('tvRows');
+  S.playlist.forEach(function (e) {
+    if (e.type === 'news') {
+      var d = document.createElement('div');
+      d.className = 'tv-row soon';
+      d.innerHTML = '<div class="r-main"><span class="r-title">' + e.title + '</span>' +
+        '<span class="r-kind">' + e.kind + '</span>' +
+        '<span class="r-blurb">' + (e.note || '') + '</span></div>' +
+        '<span class="r-tag">Coming Soon</span>';
+      rowsEl.appendChild(d);
+      return;
+    }
+    if (e.type !== 'program' || !e.src) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tv-row';
+    b.setAttribute('data-id', e.id);
+    b.innerHTML = (e.poster ? '<img src="' + e.poster + '" alt="" loading="lazy">' : '') +
+      '<span class="r-main"><span class="r-title">' + e.title + '</span>' +
+      '<span class="r-kind">' + e.kind + '</span>' +
+      '<span class="r-blurb">' + (e.blurb || '') + '</span></span>' +
+      '<span class="r-dur">' + e.dur + '</span>';
+    b.addEventListener('click', function () {
+      var i = programs.indexOf(e);
+      if (i >= 0) { clearPromo(); playProgram(i); }
+    });
+    rowsEl.appendChild(b);
+  });
+
+  function markGuide() {
+    var cur = programs[idx];
+    rowsEl.querySelectorAll('.tv-row').forEach(function (r) {
+      r.classList.toggle('now', r.getAttribute('data-id') === (cur && cur.id));
+    });
+  }
+
+  function fmt(t) {
+    if (!isFinite(t)) return '0:00';
+    t = Math.max(0, Math.floor(t));
+    return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+  }
+
+  function setNow() {
+    var cur = programs[idx], nxt = programs[(idx + 1) % programs.length];
+    document.getElementById('npTitle').textContent = cur.title;
+    document.getElementById('npKind').textContent = cur.kind;
+    document.getElementById('nxTitle').textContent = nxt.title;
+    document.getElementById('nxKind').textContent = nxt.kind;
+    markGuide();
+  }
+
+  function playProgram(i) {
+    idx = ((i % programs.length) + programs.length) % programs.length;
+    var cur = programs[idx];
+    promoEl.classList.remove('on');
+    video.style.display = '';
+    video.src = cur.src;
+    if (cur.poster) video.poster = cur.poster; else video.removeAttribute('poster');
+    setNow();
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { /* user gesture resumes via Start overlay */ });
+  }
+
+  function clearPromo() {
+    if (promoTimer) { clearInterval(promoTimer); promoTimer = null; }
+    promoEl.classList.remove('on');
+  }
+
+  function showPromo() {
+    var promo = S.promos[promoIdx % S.promos.length];
+    promoIdx++;
+    video.pause();
+    video.style.display = 'none';
+    document.getElementById('tvPromoMark').src = promo.mark || '';
+    document.getElementById('tvPromoMark').alt = promo.brand || '';
+    document.getElementById('tvPromoKicker').textContent = promo.kicker || 'Station Break';
+    document.getElementById('tvPromoHeadline').textContent = promo.headline || '';
+    document.getElementById('tvPromoLine').textContent = promo.line || '';
+    var cta = document.getElementById('tvPromoCta');
+    cta.textContent = promo.ctaLabel || 'Visit';
+    cta.href = promo.ctaHref || '#';
+    if (/^https?:/.test(cta.href)) { cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.removeAttribute('target'); }
+    document.getElementById('npTitle').textContent = promo.brand + ' — Station Break';
+    document.getElementById('npKind').textContent = 'A word from across the Solomon Kin network';
+    promoEl.classList.add('on');
+    var left = promo.seconds || 25;
+    var count = document.getElementById('tvPromoCount');
+    count.textContent = 'Program resumes in ' + left + 's';
+    promoTimer = setInterval(function () {
+      left--;
+      if (left <= 0) { clearPromo(); playProgram(idx + 1); }
+      else count.textContent = 'Program resumes in ' + left + 's';
+    }, 1000);
+  }
+
+  document.getElementById('tvPromoSkip').addEventListener('click', function () {
+    clearPromo(); playProgram(idx + 1);
+  });
+
+  video.addEventListener('ended', function () {
+    if (!started) { video.currentTime = 0; var rp = video.play(); if (rp && rp.catch) rp.catch(function () {}); return; }
+    showPromo();
+  });
+  video.addEventListener('error', function () { if (started) { clearPromo(); playProgram(idx + 1); } }, true);
+  video.addEventListener('timeupdate', function () {
+    document.getElementById('npClock').textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
+  });
+
+  document.getElementById('tvStartBtn').addEventListener('click', function () {
+    started = true;
+    startOverlay.style.display = 'none';
+    video.muted = false;
+    playProgram(0);
+  });
+
+  /* Preload the opener muted behind the start overlay so the station feels alive on arrival. */
+  var first = programs[0];
+  if (first) {
+    video.src = first.src;
+    if (first.poster) video.poster = first.poster;
+    video.muted = true;
+    var pp = video.play();
+    if (pp && pp.catch) pp.catch(function () {});
+    video.addEventListener('play', function h() {
+      if (!started) { /* keep muted preview running under overlay */ }
+      video.removeEventListener('play', h);
+    });
+    setNow();
+  }
+})();
+</script>
+
+<!-- ============================================================
+     KIN YELLOW OSCILLATING AD UNIT — drop-in snippet
+     Replaces the static SK-NETWORK-BAND block at the same footer
+     position. One advertiser at a time: logo + name lockup beside
+     a 10–15s video spot (or the animated logo-card fallback),
+     rotating in random order. See INTEGRATION-NOTES.md.
+     ============================================================ -->
+<link rel="stylesheet" href="/assets/adband/adband.css">
+<aside class="kyad" aria-label="Advertisement — The Solomon Kin Network, powered by Kin Yellow">
+  <span class="kyad-adlabel">Advertisement</span>
+  <div class="kyad-head"><span class="kyad-rule"></span><p class="kyad-signame">The Solomon Kin Network</p><span class="kyad-rule"></span></div>
+  <p class="kyad-sub">One family of brands — now showing</p>
+  <div class="kyad-stage">
+    <a class="kyad-lockup" href="#" aria-label="">
+      <span class="kyad-group"></span>
+      <span class="kyad-logo"><img src="" alt=""></span>
+      <span class="kyad-name"></span>
+    </a>
+    <div class="kyad-media"></div>
+  </div>
+  <p class="kyad-tag"></p>
+  <div class="kyad-progress" aria-hidden="true"><i></i></div>
+  <div class="kyad-ky">
+    <a class="kyad-ky-brand" href="https://kinyellow.com/" aria-label="Kin Yellow">
+      <span class="kyad-ky-chip"><img src="" alt="Kin Yellow logo"></span>
+      <span class="kyad-ky-powered">Powered by <strong>Kin Yellow</strong></span>
+    </a>
+    <a class="kyad-ky-cta" href="https://kinyellow.com/advertise">Advertise with Kin Yellow — Register your business</a>
+    <a class="kyad-ky-cta" href="https://kinyellow.com/kinos-intake?type=registry">Register your business with Kin Yellow</a>
+  </div>
+</aside>
+<script>
+  window.KYAD = {
+    assetBase: "/assets/",
+    spotBase: null,
+    logoOverrides: {"cast-ai-stars": "cast-logo-light-trim.png", "harborlink-partners": "harborlink-logo.png", "kinrealm-pictures": "kinrealm-logo.svg", "realai-machines": "aim-logo.png", "realaiid": "realaiid-logo.png", "skr-media-group": "records-logo-light.png", "solomon-kin-llc": "llc-seal-light.png"},
+    kyLogo: "kinyellow-logo.svg"
+  };
+</script>
+<script src="/assets/adband/ads-playlist.js"></script>
+<script src="/assets/adband/adband.js"></script>
+<!-- /KIN YELLOW OSCILLATING AD UNIT -->
+
+</body>
+</html>
