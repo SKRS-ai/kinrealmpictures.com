@@ -308,6 +308,14 @@
     (function(){var v=document.querySelector('.hero-band-video'),b=document.getElementById('heroUnmute');if(!v)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}if(!b)return;b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.volume=0.9;var p=v.play();if(p&&p.catch)p.catch(function(){});}b.textContent=v.muted?'Unmute':'Mute';b.setAttribute('aria-pressed',String(!v.muted));});})();
     </script>
 
+    <!-- ============ NEXT TEASER ============ -->
+    <section aria-label="Next teaser release" style="max-width:1180px;margin:34px auto 0;padding:0 24px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center;padding:20px 26px;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--gold-border);box-shadow:0 0 16px rgba(212,175,55,0.18);">
+            <span class="status-label">Coming Soon</span>
+            <p style="font-family:var(--font-script);font-size:1rem;letter-spacing:1px;line-height:1.6;color:var(--text-primary);"><strong style="color:var(--accent);letter-spacing:2px;">NEXT TEASER</strong> &mdash; <strong>The Lost American</strong> &middot; Chapter 03 &mdash; Releasing Sunday, January 3, 2027 &middot; 12:00 PM ET</p>
+        </div>
+    </section>
+
     <!-- ============ THE SLATE ============ -->
     <section class="section" id="slate">
         <div class="section-head">
